@@ -1048,6 +1048,47 @@ min-height: 100%;
 }
 body { position: relative; }
 .page, .site-header, .site-footer { position: relative; z-index: 1; }
+.stage {
+position: relative;
+width: 100%;
+height: 70vh;
+min-height: 520px;
+z-index: 1;
+}
+.stage > .card {
+position: absolute;
+left: 50%;
+top: 50%;
+width: 400px;
+max-width: 80vw;
+max-height: 62vh;
+overflow-y: auto;
+background: rgba(11, 15, 26, 0.78);
+border: 1px solid rgba(99, 179, 237, 0.25);
+border-radius: 16px;
+padding: 18px;
+backdrop-filter: none;
+-webkit-backdrop-filter: none;
+will-change: transform;
+margin: 0;
+box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+@media (max-width: 760px) {
+.stage { height: auto; min-height: 0; }
+.stage > .card {
+position: static;
+left: auto;
+top: auto;
+width: 100%;
+max-width: 100%;
+max-height: none;
+overflow: visible;
+transform: none !important;
+opacity: 1 !important;
+z-index: auto !important;
+margin-bottom: 22px;
+}
+}
 .site-header {
 position: sticky;
 top: 0;
@@ -1288,7 +1329,7 @@ font-size: 0.9rem;
 
 <main class="page" id="top">
 
-<section class="card hero" aria-labelledby="hero-title">
+<section class="card hero" aria-labelledby="hero-title" style="position: relative; z-index: 1;">
 <span class="eyebrow-pill">Physics Expert | LLM Modeling &amp; AI-Assisted Education</span>
 <h1 id="hero-title">Paulo Lopes da Silva</h1>
 <p class="subtitle">Physics Expert | LLM Modeling &amp; AI-Assisted Education</p>
@@ -1306,6 +1347,8 @@ font-size: 0.9rem;
 <a href="https://paulopesilva.github.io/startupnutshell/" target="_blank" rel="noopener">paulopesilva.github.io/startupnutshell</a>
 </div>
 </section>
+
+<div class="stage" id="cylinder">
 
 <section class="card" id="about" aria-labelledby="about-title">
 <h2 id="about-title">About</h2>
@@ -1447,6 +1490,8 @@ font-size: 0.9rem;
 </ul>
 </section>
 
+</div>
+
 </main>
 
 <footer class="site-footer shell-footer">
@@ -1480,6 +1525,8 @@ var DOT_COUNT = 120, LINK_DIST = 150;
 var dots = [];
 var instances = [];
 var ROT_SPEED = 0.05, TILT = 0.2;
+var cylAngle = 0, cylTarget = null, cylSpeed = 0.04;
+var lastCylNow = 0;
 
 function resize() {
 dpr = window.devicePixelRatio || 1;
@@ -2251,11 +2298,49 @@ ctx.globalAlpha = prev;
 }
 }
 
+function layoutPanels(dt) {
+var stage = document.getElementById('cylinder');
+if (!stage) return;
+var panels = stage.querySelectorAll(':scope > .card');
+var N = panels.length;
+if (!N) return;
+var narrow = window.innerWidth < 760;
+if (narrow) {
+for (var k = 0; k < N; k++) {
+panels[k].style.transform = '';
+panels[k].style.opacity = '';
+panels[k].style.zIndex = '';
+}
+return;
+}
+var sw = stage.clientWidth || W;
+var R = Math.min(420, sw * 0.38);
+if (cylTarget !== null) {
+var diff = ((cylTarget - cylAngle) % (Math.PI * 2) + Math.PI * 3) % (Math.PI * 2) - Math.PI;
+cylAngle += diff * Math.min(1, dt * 3);
+if (Math.abs(diff) < 0.01) cylTarget = null;
+} else {
+cylAngle += cylSpeed * dt;
+}
+for (var i = 0; i < N; i++) {
+var angle = (i / N) * Math.PI * 2 + cylAngle;
+var x = R * Math.sin(angle);
+var z = R * Math.cos(angle);
+var f = (z + R) / (2 * R);
+var scale = 0.55 + 0.45 * f;
+var opacity = 0.35 + 0.65 * f;
+panels[i].style.transform = 'translate(-50%, -50%) translateX(' + x + 'px) scale(' + scale + ')';
+panels[i].style.opacity = opacity;
+panels[i].style.zIndex = Math.round(z + R);
+}
+}
+
 function frame(now) {
 if (!last) last = now;
 var dt = Math.min(0.05, (now - last) / 1000);
 last = now;
 t += dt;
+layoutPanels(dt);
 
 drawBackground(now);
 updateDots(dt);
@@ -2277,7 +2362,23 @@ function start() {
 resize();
 initDots();
 window.addEventListener('resize', function () { resize(); });
-frame(performance.now());
+var navLinks = document.querySelectorAll('.site-nav a[href^="#"]');
+for (var n = 0; n < navLinks.length; n++) {
+navLinks[n].addEventListener('click', function (e) {
+var id = this.getAttribute('href').slice(1);
+var sec = document.getElementById(id);
+if (!sec) return;
+if (window.innerWidth >= 760) {
+e.preventDefault();
+var panels = document.querySelectorAll('#cylinder > .card');
+var idx = Array.prototype.indexOf.call(panels, sec);
+if (idx >= 0) cylTarget = -(Math.PI * 2 / panels.length) * idx;
+} else {
+sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+});
+}
+requestAnimationFrame(frame);
 }
 
 start();
