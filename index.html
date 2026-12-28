@@ -1047,16 +1047,6 @@ margin: 0;
 min-height: 100%;
 }
 body { position: relative; }
-#bg-canvas {
-position: fixed;
-top: 0;
-left: 0;
-width: 100vw;
-height: 100vh;
-z-index: 0;
-pointer-events: none;
-display: block;
-}
 .page, .site-header, .site-footer { position: relative; z-index: 1; }
 .site-header {
 position: sticky;
@@ -1120,7 +1110,7 @@ margin: 0 auto;
 padding: 40px 20px 24px;
 }
 .card {
-background: var(--card-bg);
+background: rgba(11, 15, 26, 0.7);
 border: 1px solid var(--card-border);
 border-radius: 16px;
 padding: 28px;
@@ -1281,6 +1271,7 @@ font-size: 0.9rem;
 </style>
 </head>
 <body>
+<div style="position: relative; zIndex: 1;">
 
 <header class="site-header">
 <div class="header-inner">
@@ -1461,24 +1452,30 @@ font-size: 0.9rem;
 <footer class="site-footer shell-footer">
 <p>© Paulo Lopes da Silva</p>
 </footer>
+</div>
 
 <script>
 (function () {
 var canvas = document.createElement('canvas');
 canvas.id = 'bg-canvas';
 canvas.setAttribute('aria-hidden', 'true');
-document.body.prepend(canvas);
+canvas.style.position = 'fixed';
+canvas.style.top = '0';
+canvas.style.left = '0';
+canvas.style.width = '100%';
+canvas.style.height = '100%';
+canvas.style.zIndex = '0';
+canvas.style.pointerEvents = 'none';
+document.body.insertBefore(canvas, document.body.firstChild);
 var ctx = canvas.getContext('2d');
 var W = 0, H = 0, dpr = 1, t = 0, last = 0;
+var F = 600;
 var BLUE = '#63b3ed', ORANGE = '#f6ad55', GOLD = '245, 230, 176';
-var CYCLE = 14;
-var DOT_COUNT = 70, LINK_DIST = 150;
-var dots = [], mouse = { x: -9999, y: -9999 };
-var pairs = [], photons = [], flashes = [];
-var OFFSETS = [0, 4.6, 9.2];
-
-window.addEventListener('mousemove', function (e) { mouse.x = e.clientX; mouse.y = e.clientY; });
-window.addEventListener('mouseout', function () { mouse.x = -9999; mouse.y = -9999; });
+var CYCLE = 16;
+var DOT_COUNT = 120, LINK_DIST = 150;
+var dots = [];
+var instances = [];
+var ROT_SPEED = 0.05, TILT = 0.2;
 
 function resize() {
 dpr = window.devicePixelRatio || 1;
@@ -1489,20 +1486,48 @@ canvas.height = Math.floor(H * dpr);
 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
 
+function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+function ease(x) { x = clamp(x); return x * x * (3 - 2 * x); }
+
+function rotate(p, ang, tilt) {
+var c = Math.cos(ang), s = Math.sin(ang);
+var x = p.x * c + p.z * s, z = -p.x * s + p.z * c;
+var y = p.y;
+var ct = Math.cos(tilt), st = Math.sin(tilt);
+var y2 = y * ct - z * st, z2 = y * st + z * ct;
+return { x: x, y: y2, z: z2 };
+}
+
+function project(p, ox, oy, scale) {
+var sc = F / (F + p.z);
+return { x: ox + p.x * sc * scale, y: oy + p.y * sc * scale, s: sc, depth: p.z };
+}
+
+function sceneAngle(now) { return t * ROT_SPEED; }
+
 function initDots() {
 dots = [];
 for (var i = 0; i < DOT_COUNT; i++) {
 dots.push({
-x: Math.random() * W,
-y: Math.random() * H,
-vx: (Math.random() - 0.5) * 0.25,
-vy: (Math.random() - 0.5) * 0.25
+x: (Math.random() - 0.5) * 900,
+y: (Math.random() - 0.5) * 600,
+z: (Math.random() - 0.5) * 900,
+vx: (Math.random() - 0.5) * 6,
+vy: (Math.random() - 0.5) * 6,
+vz: (Math.random() - 0.5) * 6
 });
 }
 }
 
-function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
-function ease(x) { x = clamp(x); return x * x * (3 - 2 * x); }
+function updateDots(dt) {
+for (var i = 0; i < dots.length; i++) {
+var d = dots[i];
+d.x += d.vx * dt; d.y += d.vy * dt; d.z += d.vz * dt;
+if (Math.abs(d.x) > 450) d.vx = -d.vx;
+if (Math.abs(d.y) > 300) d.vy = -d.vy;
+if (Math.abs(d.z) > 450) d.vz = -d.vz;
+}
+}
 
 function drawBackground(now) {
 var s = Math.sin(now / 9000) * 0.5 + 0.5;
@@ -1514,208 +1539,281 @@ ctx.fillStyle = g;
 ctx.fillRect(0, 0, W, H);
 }
 
-function updateDots() {
-for (var i = 0; i < dots.length; i++) {
-var d = dots[i];
-d.x += d.vx;
-d.y += d.vy;
-if (d.x < 0) { d.x = 0; d.vx = -d.vx; }
-if (d.x > W) { d.x = W; d.vx = -d.vx; }
-if (d.y < 0) { d.y = 0; d.vy = -d.vy; }
-if (d.y > H) { d.y = H; d.vy = -d.vy; }
-}
-}
-
-function drawNetwork() {
-var i, j;
+function drawNetwork(ang) {
+var proj = [], i, j;
 for (i = 0; i < dots.length; i++) {
-for (j = i + 1; j < dots.length; j++) {
-var dx = dots[i].x - dots[j].x, dy = dots[i].y - dots[j].y;
-var dist = Math.sqrt(dx * dx + dy * dy);
-if (dist < LINK_DIST) {
-ctx.strokeStyle = 'rgba(99, 179, 237, ' + ((1 - dist / LINK_DIST) * 0.35) + ')';
-ctx.lineWidth = 0.8;
+var r = rotate(dots[i], ang, TILT);
+proj.push(project(r, W / 2, H / 2, 1));
+}
+for (i = 0; i < proj.length; i++) {
+for (j = i + 1; j < proj.length; j++) {
+var a = dots[i], b = dots[j];
+var dx = a.x - b.x, dy = a.y - b.y, dz = a.z - b.z;
+var d3 = Math.sqrt(dx * dx + dy * dy + dz * dz);
+if (d3 < LINK_DIST) {
+var alpha = (1 - d3 / LINK_DIST) * 0.35;
+ctx.strokeStyle = 'rgba(99, 179, 237, ' + alpha + ')';
+ctx.lineWidth = 1;
 ctx.beginPath();
-ctx.moveTo(dots[i].x, dots[i].y);
-ctx.lineTo(dots[j].x, dots[j].y);
+ctx.moveTo(proj[i].x, proj[i].y);
+ctx.lineTo(proj[j].x, proj[j].y);
 ctx.stroke();
 }
 }
 }
-for (i = 0; i < dots.length; i++) {
-var d = dots[i];
-var mx = d.x - mouse.x, my = d.y - mouse.y;
-var near = Math.sqrt(mx * mx + my * my) < 120;
+for (i = 0; i < proj.length; i++) {
+var q = proj[i];
+var al = clamp(0.25 + 0.5 * q.s);
+ctx.fillStyle = 'rgba(226, 232, 240, ' + al + ')';
 ctx.beginPath();
-if (near) {
-ctx.fillStyle = 'rgba(159, 122, 234, 0.9)';
-ctx.arc(d.x, d.y, 2.6, 0, Math.PI * 2);
-} else {
-ctx.fillStyle = 'rgba(226, 232, 240, 0.6)';
-ctx.arc(d.x, d.y, 1.5, 0, Math.PI * 2);
-}
+ctx.arc(q.x, q.y, 1.5 * q.s + 0.5, 0, Math.PI * 2);
 ctx.fill();
 }
 }
 
-function makePair(k) {
-var cx = W * (k === 0 ? 0.5 : k === 1 ? 0.25 : 0.78);
-var cy = H * (k === 0 ? 0.5 : k === 1 ? 0.74 : 0.22);
-pairs.push({ cx: cx, cy: cy, s: Math.min(W, H), dir: k % 2 ? 1 : -1, age: -OFFSETS[k], done: false, trailE: [], trailP: [] });
+function toWorld(p, ox, oy, oz) {
+return { x: p.x + ox, y: p.y + oy, z: p.z + oz };
 }
 
-function pairPos(p, prog) {
-var sep = prog * p.s * 0.16;
-var curv = Math.sin(prog * Math.PI) * p.s * 0.03;
-return {
-ex: p.cx - sep, ey: p.cy + curv * p.dir,
-px: p.cx + sep, py: p.cy - curv * p.dir
-};
+function drawWavyLine(pts, ang, ox, oy, oz, color, alpha) {
+var pr = [];
+for (var i = 0; i < pts.length; i++) {
+var w = toWorld(pts[i], ox, oy, oz);
+pr.push(project(rotate(w, ang, TILT), W / 2, H / 2, 1));
 }
-
-function drawWavyPhoton(x0, y0, x1, y1, amp, phase, alpha) {
-var segs = 60;
-var dx = x1 - x0, dy = y1 - y0;
-var len = Math.sqrt(dx * dx + dy * dy) || 1;
-var nx = -dy / len, ny = dx / len;
-ctx.beginPath();
-for (var i = 0; i <= segs; i++) {
-var f = i / segs;
-var s = Math.sin(f * Math.PI * 8 + phase + t * 0.8) * amp * Math.sin(f * Math.PI);
-var x = x0 + dx * f + nx * s;
-var y = y0 + dy * f + ny * s;
-if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-}
-ctx.strokeStyle = 'rgba(' + GOLD + ', ' + (0.3 * alpha) + ')';
+ctx.strokeStyle = color;
+ctx.globalAlpha = alpha;
 ctx.lineWidth = 1.2;
+ctx.beginPath();
+for (var j = 0; j < pr.length; j++) {
+if (j === 0) ctx.moveTo(pr[j].x, pr[j].y); else ctx.lineTo(pr[j].x, pr[j].y);
+}
 ctx.stroke();
-}
-
-function drawFlash(x, y, r, a) {
-if (a <= 0) return;
-var g = ctx.createRadialGradient(x, y, 0, x, y, r);
-g.addColorStop(0, 'rgba(255, 255, 255, ' + (0.3 * a) + ')');
-g.addColorStop(0.4, 'rgba(' + GOLD + ', ' + (0.12 * a) + ')');
-g.addColorStop(1, 'rgba(' + GOLD + ', 0)');
-ctx.fillStyle = g;
-ctx.beginPath();
-ctx.arc(x, y, r, 0, Math.PI * 2);
-ctx.fill();
-}
-
-function pushTrail(arr, x, y, color) {
-arr.push({ x: x, y: y, color: color, life: 1 });
-if (arr.length > 30) arr.shift();
-}
-
-function drawTrail(arr) {
-for (var i = 0; i < arr.length; i++) {
-var tr = arr[i];
-tr.life -= 0.03;
-if (tr.life <= 0) continue;
-ctx.globalAlpha = tr.life * 0.35;
-ctx.fillStyle = tr.color;
-ctx.beginPath();
-ctx.arc(tr.x, tr.y, 1.2, 0, Math.PI * 2);
-ctx.fill();
-}
 ctx.globalAlpha = 1;
-for (var j = arr.length - 1; j >= 0; j--) if (arr[j].life <= 0) arr.splice(j, 1);
+return pr;
 }
 
-function drawParticle(x, y, color, label) {
+function wavyPath(x0, y0, z0, x1, y1, z1, amp, phase, prog) {
+var segs = 60, pts = [];
+var dx = x1 - x0, dy = y1 - y0, dz = z1 - z0;
+var len = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1;
+var nx = -dy / len, ny = dx / len;
+var n = Math.max(2, Math.floor(segs * clamp(prog)));
+for (var i = 0; i <= n; i++) {
+var f = i / segs;
+var s = Math.sin(f * Math.PI * 8 + phase + t * 3) * amp * Math.sin(f * Math.PI);
+pts.push({ x: x0 + dx * f + nx * s, y: y0 + dy * f + ny * s, z: z0 + dz * f });
+}
+return pts;
+}
+
+function linePath(x0, y0, z0, x1, y1, z1, prog, bend) {
+var segs = 40, pts = [];
+for (var i = 0; i <= segs * clamp(prog); i++) {
+var f = i / segs;
+var b = Math.sin(f * Math.PI) * bend;
+pts.push({ x: x0 + (x1 - x0) * f, y: y0 + (y1 - y0) * f + b, z: z0 + (z1 - z0) * f });
+}
+return pts;
+}
+
+function drawSphere(pr, color, alpha, label) {
 ctx.save();
-ctx.globalAlpha = 0.35;
+ctx.globalAlpha = alpha;
 ctx.fillStyle = color;
 ctx.beginPath();
-ctx.arc(x, y, 2.5, 0, Math.PI * 2);
+ctx.arc(pr.x, pr.y, 3 * pr.s + 1, 0, Math.PI * 2);
 ctx.fill();
-ctx.globalAlpha = 0.3;
+ctx.globalAlpha = alpha * 0.8;
 ctx.font = '11px Inter, system-ui, sans-serif';
-ctx.fillText(label, x + 6, y - 6);
+ctx.fillStyle = color;
+ctx.fillText(label, pr.x + 6, pr.y - 6);
 ctx.restore();
 }
 
-function updatePair(p, dt) {
-p.age += dt / CYCLE;
-var a = p.age;
-if (a < 0) return;
-var s = p.s;
+function drawVertex(pr, a) {
+if (a <= 0) return;
+ctx.save();
+ctx.globalAlpha = a;
+ctx.fillStyle = '#fff';
+ctx.beginPath();
+ctx.arc(pr.x, pr.y, 2.2, 0, Math.PI * 2);
+ctx.fill();
+ctx.restore();
+}
+
+function drawFlash(pr, r, a) {
+if (a <= 0) return;
+var g = ctx.createRadialGradient(pr.x, pr.y, 0, pr.x, pr.y, r);
+g.addColorStop(0, 'rgba(255, 255, 255, ' + (0.5 * a) + ')');
+g.addColorStop(0.4, 'rgba(' + GOLD + ', ' + (0.2 * a) + ')');
+g.addColorStop(1, 'rgba(' + GOLD + ', 0)');
+ctx.fillStyle = g;
+ctx.beginPath();
+ctx.arc(pr.x, pr.y, r, 0, Math.PI * 2);
+ctx.fill();
+}
+
+function ptProj(p, ox, oy, oz, ang) {
+return project(rotate(toWorld(p, ox, oy, oz), ang, TILT), W / 2, H / 2, 1);
+}
+
+function diagramPairCreation(inst, a, ang) {
+var ox = inst.x, oy = inst.y, oz = inst.z, sc = inst.scale;
+var vx = 0, vy = 0, vz = 0;
+var len = 260 * sc;
 if (a < 3) {
-var k = a / 3;
-var len = W * 0.4 * ease(k);
-drawWavyPhoton(p.cx - W * 0.6, p.cy, p.cx - W * 0.6 + len, p.cy, s * 0.012, 0, 0.7);
-drawWavyPhoton(p.cx + W * 0.6, p.cy, p.cx + W * 0.6 - len, p.cy, s * 0.012, Math.PI, 0.7);
+var k = ease(a / 3);
+var pts = wavyPath(-len, 0, 0, -len + len * k, 0, 0, 14 * sc, 0, 1);
+drawWavyLine(pts, ang, ox, oy, oz, 'rgba(' + GOLD + ',1)', 0.8);
 return;
 }
 if (a < 4) {
-var fl = 1 - Math.abs((a - 3.2) / 0.4 - 0.5) * 2;
-flashes.push({ x: p.cx, y: p.cy, r: s * 0.12, a: clamp(fl) });
-if (a > 3.5) {
-var q = ease((a - 3.5) / 0.5);
-var pos = pairPos(p, q);
-p.ex = pos.ex; p.ey = pos.ey; p.px = pos.px; p.py = pos.py;
-pushTrail(p.trailE, p.ex, p.ey, BLUE);
-pushTrail(p.trailP, p.px, p.py, ORANGE);
-}
+var fl = 1 - Math.abs((a - 3.5) * 2 - 0.5) * 2;
+drawVertexFlash(inst, ang, clamp(fl));
+drawVertex(ptProj({ x: 0, y: 0, z: 0 }, ox, oy, oz, ang), 1);
 return;
 }
-if (a < 9) {
-var q2 = clamp((a - 4) / 5);
-var pos2 = pairPos(p, 1 - 0.3 * Math.sin(q2 * Math.PI));
-var ang = q2 * Math.PI * 1.6;
-p.ex = pos2.ex + Math.cos(ang) * 3;
-p.ey = pos2.ey + Math.sin(ang) * 3;
-p.px = pos2.px - Math.cos(ang) * 3;
-p.py = pos2.py - Math.sin(ang) * 3;
-pushTrail(p.trailE, p.ex, p.ey, BLUE);
-pushTrail(p.trailP, p.px, p.py, ORANGE);
+if (a < 7) {
+var q = ease((a - 4) / 3);
+var ex = q * 120 * sc, ey = -q * 100 * sc, ez = q * 80 * sc;
+var px = q * 110 * sc, py = q * 90 * sc, pz = q * 70 * sc;
+var ep = linePath(0, 0, 0, ex, ey, ez, 1, -30 * sc * q);
+var pp = linePath(0, 0, 0, px, py, pz, 1, 30 * sc * q);
+drawWavyLine(ep, ang, ox, oy, oz, BLUE, 0.9 * fadeOut(a, 6.5, 7));
+drawWavyLine(pp, ang, ox, oy, oz, ORANGE, 0.9 * fadeOut(a, 6.5, 7));
+var eP = ptProj({ x: ex, y: ey, z: ez }, ox, oy, oz, ang);
+var pP = ptProj({ x: px, y: py, z: pz }, ox, oy, oz, ang);
+drawArrow(inst, ang, ex, ey, ez, -ex * 0.1, -ey * 0.1, -ez * 0.1, BLUE, 0.9 * fadeOut(a, 6.5, 7));
+drawSphere(eP, BLUE, 0.9 * fadeOut(a, 6.5, 7), 'e\u2212');
+drawSphere(pP, ORANGE, 0.9 * fadeOut(a, 6.5, 7), 'e+');
 return;
 }
-if (a < 10.5) {
-var q3 = clamp((a - 9) / 1.5);
-var pos3 = pairPos(p, 1 - ease(q3));
-p.ex = pos3.ex; p.ey = pos3.ey; p.px = pos3.px; p.py = pos3.py;
-pushTrail(p.trailE, p.ex, p.ey, BLUE);
-pushTrail(p.trailP, p.px, p.py, ORANGE);
-if (q3 > 0.9) {
-var fl2 = (q3 - 0.9) / 0.1;
-flashes.push({ x: p.cx, y: p.cy, r: s * 0.1, a: clamp(fl2) });
-}
-return;
-}
-if (a < 12.5) {
-var q4 = (a - 10.5) / 2;
-if (!p.done) {
-p.done = true;
-p.photonL = { x: p.cx, y: p.cy };
-}
-var rl = W * 0.6 * ease(q4);
-drawWavyPhoton(p.cx, p.cy, p.cx - rl, p.cy, s * 0.012, 0, 0.7 * (1 - q4 * 0.5));
-drawWavyPhoton(p.cx, p.cy, p.cx + rl, p.cy, s * 0.012, Math.PI, 0.7 * (1 - q4 * 0.5));
-flashes.push({ x: p.cx, y: p.cy, r: s * 0.08, a: 0.5 * (1 - q4) });
-return;
-}
-if (a >= CYCLE) {
-p.age = -(OFFSETS[p.idx] || 0);
-p.done = false;
-p.trailE = [];
-p.trailP = [];
+if (a < 8) {
+var f2 = fadeOut(a, 7, 8);
+var qe = 1, pe = 1;
+var eP2 = ptProj({ x: 120 * sc, y: -100 * sc, z: 80 * sc }, ox, oy, oz, ang);
+var pP2 = ptProj({ x: 110 * sc, y: 90 * sc, z: 70 * sc }, ox, oy, oz, ang);
+drawSphere(eP2, BLUE, 0.9 * f2, 'e\u2212');
+drawSphere(pP2, ORANGE, 0.9 * f2, 'e+');
 }
 }
 
-function ease2(x) { return ease(x); }
-
-function drawPairDecor(p) {
-var a = p.age;
-if (a < 0) return;
-if (a >= 3.5 && a < 9.6) {
-drawTrail(p.trailE);
-drawTrail(p.trailP);
-if (a < 9.4) {
-drawParticle(p.ex, p.ey, BLUE, 'e\u2212');
-drawParticle(p.px, p.py, ORANGE, 'e+');
+function fadeOut(a, s, e) {
+return clamp(1 - (a - s) / (e - s));
 }
+
+function drawArrow(inst, ang, x, y, z, dx, dy, dz, color, alpha) {
+var p = ptProj({ x: x, y: y, z: z }, inst.x, inst.y, inst.z, ang);
+var q = ptProj({ x: x + dx * 0.3 + 15 * inst.scale, y: y + dy * 0.3 + 4 * inst.scale, z: z + dz * 0.3 }, inst.x, inst.y, inst.z, ang);
+ctx.strokeStyle = color;
+ctx.globalAlpha = alpha;
+ctx.lineWidth = 1;
+ctx.beginPath();
+ctx.moveTo(p.x, p.y);
+ctx.lineTo(q.x, q.y);
+ctx.stroke();
+ctx.globalAlpha = 1;
+}
+
+function drawVertexFlash(inst, ang, a) {
+var c = ptProj({ x: 0, y: 0, z: 0 }, inst.x, inst.y, inst.z, ang);
+drawFlash(c, 70 * inst.scale, a);
+}
+
+function diagramAnnihilation(inst, a, ang) {
+var ox = inst.x, oy = inst.y, oz = inst.z, sc = inst.scale;
+var len = 220 * sc;
+if (a < 3) {
+var k = ease(a / 3);
+var ep = linePath(-len, 0, 0, -len * (1 - k), 0, 0, 1, 0);
+var pp = linePath(-len * 0.7, 70 * sc, 40 * sc, -len * 0.7 * (1 - k), 0, 0, 1, 0);
+drawWavyLine(ep, ang, ox, oy, oz, BLUE, 0.9);
+drawWavyLine(pp, ang, ox, oy, oz, ORANGE, 0.9);
+drawSphere(ptProj({ x: -len * (1 - k), y: 0, z: 0 }, ox, oy, oz, ang), BLUE, 0.9, 'e\u2212');
+drawSphere(ptProj({ x: -len * 0.7 * (1 - k), y: 0, z: 0 }, ox, oy, oz, ang), ORANGE, 0.9, 'e+');
+return;
+}
+if (a < 4) {
+var fl = 1 - Math.abs((a - 3.5) * 2 - 0.5) * 2;
+drawVertexFlash(inst, ang, clamp(fl));
+drawVertex(ptProj({ x: 0, y: 0, z: 0 }, ox, oy, oz, ang), 1);
+var vt = wavyPath(0, 0, 0, 40 * sc, 0, 0, 0, 0, 1);
+drawWavyLine(vt, ang, ox, oy, oz, 'rgba(255,255,255,0.4)', 0.5);
+return;
+}
+if (a < 7) {
+var q = ease((a - 4) / 3);
+var pts1 = wavyPath(0, 0, 0, len * q, -len * 0.6 * q, len * 0.2 * q, 10 * sc, 0, 1);
+var pts2 = wavyPath(0, 0, 0, -len * q, len * 0.6 * q, -len * 0.2 * q, 10 * sc, Math.PI, 1);
+var fa = 0.9 * fadeOut(a, 6.5, 7);
+drawWavyLine(pts1, ang, ox, oy, oz, GOLD_RGB(), fa);
+drawWavyLine(pts2, ang, ox, oy, oz, GOLD_RGB(), fa);
+var c1 = ptProj({ x: len * q, y: -len * 0.6 * q, z: len * 0.2 * q }, ox, oy, oz, ang);
+var c2 = ptProj({ x: -len * q, y: len * 0.6 * q, z: -len * 0.2 * q }, ox, oy, oz, ang);
+drawLabel(c1, 'γ', fa);
+drawLabel(c2, 'γ', fa);
+}
+}
+
+function GOLD_RGB() { return '#f7e6a1'; }
+
+function drawLabel(pr, text, alpha) {
+ctx.save();
+ctx.globalAlpha = alpha * 0.8;
+ctx.fillStyle = '#f7e6a1';
+ctx.font = '11px Inter, system-ui, sans-serif';
+ctx.fillText(text, pr.x + 6, pr.y - 6);
+ctx.restore();
+}
+
+function diagramPairSource(inst, a, ang) {
+var ox = inst.x, oy = inst.y, oz = inst.z, sc = inst.scale;
+var len = 260 * sc;
+if (a < 3) {
+var k = ease(a / 3);
+var p1 = wavyPath(-len, -40 * sc, 0, -len + len * k, -40 * sc, 0, 12 * sc, 0, 1);
+var p2 = wavyPath(len, 40 * sc, 0, len - len * k, 40 * sc, 0, 12 * sc, Math.PI, 1);
+drawWavyLine(p1, ang, ox, oy, oz, GOLD_RGB(), 0.8);
+drawWavyLine(p2, ang, ox, oy, oz, GOLD_RGB(), 0.8);
+return;
+}
+if (a < 4) {
+var fl = 1 - Math.abs((a - 3.5) * 2 - 0.5) * 2;
+drawVertexFlash(inst, ang, clamp(fl));
+drawVertex(ptProj({ x: 0, y: 0, z: 0 }, ox, oy, oz, ang), 1);
+return;
+}
+if (a < 7) {
+var q = ease((a - 4) / 3);
+var ex = -q * 110 * sc, ey = q * 80 * sc, ez = q * 60 * sc;
+var px = q * 110 * sc, py = -q * 80 * sc, pz = -q * 60 * sc;
+var fa = 0.9 * fadeOut(a, 6.5, 7);
+drawWavyLine(linePath(0, 0, 0, ex, ey, ez, 1, 0), ang, ox, oy, oz, BLUE, fa);
+drawWavyLine(linePath(0, 0, 0, px, py, pz, 1, 0), ang, ox, oy, oz, ORANGE, fa);
+drawSphere(ptProj({ x: ex, y: ey, z: ez }, ox, oy, oz, ang), BLUE, fa, 'e\u2212');
+drawSphere(ptProj({ x: px, y: py, z: pz }, ox, oy, oz, ang), ORANGE, fa, 'e+');
+}
+}
+
+var instances = [
+{ x: -260, y: 40, z: 120, scale: 1, cycleOffset: 0, mode: 'A' },
+{ x: 260, y: -60, z: -180, scale: 0.6, cycleOffset: 5, mode: 'B' },
+{ x: -20, y: 160, z: -40, scale: 0.8, cycleOffset: 10, mode: 'C' }
+];
+
+function updateDiagrams(dt) {
+var ang = sceneAngle();
+for (var i = 0; i < instances.length; i++) {
+var inst = instances[i];
+inst.t = (inst.t || 0) + dt;
+var a = ((inst.t + inst.cycleOffset) % CYCLE);
+var prev = ctx.globalAlpha;
+ctx.globalAlpha = clamp(1 - Math.abs(inst.z) / 900 * 0.5);
+if (inst.mode === 'A') diagramPairCreation(inst, a, ang);
+else if (inst.mode === 'B') diagramAnnihilation(inst, a, ang);
+else diagramPairSource(inst, a, ang);
+ctx.globalAlpha = prev;
 }
 }
 
@@ -1726,27 +1824,18 @@ last = now;
 t += dt;
 
 drawBackground(now);
-updateDots();
-drawNetwork();
-
-flashes.length = 0;
-for (var i = 0; i < pairs.length; i++) {
-var p = pairs[i];
-updatePair(p, dt);
-drawPairDecor(p);
-}
-for (var f = 0; f < flashes.length; f++) {
-drawFlash(flashes[f].x, flashes[f].y, flashes[f].r, flashes[f].a);
-}
+updateDots(dt);
+var ang = sceneAngle();
+drawNetwork(ang);
+updateDiagrams(dt);
 requestAnimationFrame(frame);
 }
 
 function start() {
 resize();
 initDots();
-if (!pairs.length) for (var k = 0; k < OFFSETS.length; k++) { makePair(k); pairs[k].idx = k; }
-window.addEventListener('resize', function () { resize(); initDots(); });
-requestAnimationFrame(frame);
+window.addEventListener('resize', function () { resize(); });
+frame(performance.now());
 }
 
 start();
