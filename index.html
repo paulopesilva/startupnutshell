@@ -3,10 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Paulo Lopes da Silva — Physics Expert | LLM Modeling & AI-Assisted Education</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<title>Paulo Lopes da Silva — Full English portfolio with e+e− background</title>
+<meta name="description" content="Paulo Lopes da Silva — Physics Expert | LLM Modeling & AI-Assisted Education">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
 /* Skip artifact shell — fixed styles served beside every artifact.
    Tokens, utilities and components (basecoat 1.0 markup, no CDN); artifacts
@@ -1033,559 +1032,725 @@ table.shell-table td.skip-table-empty { color: var(--text-muted); text-align: ce
 </script>
 <style>
 :root {
-  --accent: #2dd4bf;
-  --accent-text: #5eead4;
-  --accent-contrast: #042f2e;
-  --bg: #0b1116;
-  --surface: #121b22;
-  --text: #e6f1f0;
-  --text-muted: #9fb3b1;
-  --border: #1f2e36;
+--accent: #63b3ed;
+--accent-text: #90cdf4;
+--accent-contrast: #0b0f1a;
+--violet: #9f7aea;
+--card-bg: rgba(16, 22, 38, 0.78);
+--card-border: rgba(148, 178, 220, 0.16);
+font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
-html { scroll-behavior: smooth; }
-body {
-  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  background: var(--bg);
-  color: var(--text);
+html, body {
+background: transparent;
+color: #e6edf7;
+margin: 0;
+min-height: 100%;
 }
-a { color: var(--accent-text); }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-
-/* Header */
+body { position: relative; }
+#bg-canvas {
+position: fixed;
+top: 0;
+left: 0;
+width: 100vw;
+height: 100vh;
+z-index: 0;
+pointer-events: none;
+display: block;
+}
+.page, .site-header, .site-footer { position: relative; z-index: 1; }
 .site-header {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 60;
-  background: rgba(11, 17, 22, 0.85);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
+position: sticky;
+top: 0;
+z-index: 30;
+background: rgba(11, 15, 26, 0.72);
+backdrop-filter: blur(12px);
+-webkit-backdrop-filter: blur(12px);
+border-bottom: 1px solid var(--card-border);
 }
-.nav-inner { height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.logo {
-  width: 40px; height: 40px; border-radius: 10px;
-  background: linear-gradient(135deg, var(--accent), #0e7490);
-  color: var(--accent-contrast); font-weight: 800; display: grid; place-items: center;
-  letter-spacing: -0.5px;
+.header-inner {
+max-width: 980px;
+margin: 0 auto;
+padding: 14px 20px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 16px;
+flex-wrap: wrap;
 }
-.nav-links { display: none; gap: 24px; align-items: center; }
-.nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; transition: color .2s; }
-.nav-links a:hover { color: var(--accent-text); }
-.menu-toggle {
-  background: transparent; border: 1px solid var(--border); color: var(--text);
-  border-radius: 8px; width: 40px; height: 40px; cursor: pointer; display: grid; place-items: center;
+.brand {
+font-weight: 700;
+font-size: 1rem;
+color: #f1f5fb;
+text-decoration: none;
 }
-.mobile-menu {
-  display: none; flex-direction: column; gap: 4px; padding: 12px 20px 20px;
-  border-top: 1px solid var(--border); background: var(--surface);
+.site-nav {
+display: flex;
+gap: 6px;
+flex-wrap: wrap;
+align-items: center;
 }
-.mobile-menu.open { display: flex; }
-.mobile-menu a { color: var(--text); text-decoration: none; padding: 10px 0; border-bottom: 1px solid var(--border); }
-@media (min-width: 900px) {
-  .nav-links { display: flex; }
-  .menu-toggle { display: none; }
-  .mobile-menu { display: none !important; }
+.site-nav a {
+color: #c7d6ea;
+text-decoration: none;
+font-size: 0.9rem;
+padding: 6px 10px;
+border-radius: 8px;
+transition: background 0.2s ease, color 0.2s ease;
 }
-
-/* Sections */
-section { padding: 96px 0 0; }
-.section-eyebrow {
-  display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: .12em;
-  text-transform: uppercase; color: var(--accent-text);
-  background: rgba(45, 212, 191, 0.1); border: 1px solid rgba(45, 212, 191, 0.3);
-  padding: 4px 10px; border-radius: 999px; margin-bottom: 12px;
+.site-nav a:hover {
+background: rgba(99, 179, 237, 0.12);
+color: #fff;
 }
-.section-title { font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 800; margin: 0 0 8px; letter-spacing: -0.02em; }
-.section-sub { color: var(--text-muted); margin: 0 0 32px; max-width: 640px; }
-
-/* Hero */
-.hero { padding: 140px 0 72px; position: relative; overflow: hidden; }
-.hero::before {
-  content: ""; position: absolute; top: -120px; right: -120px; width: 420px; height: 420px;
-  background: radial-gradient(circle, rgba(45,212,191,.18), transparent 70%); pointer-events: none;
+.site-nav a.nav-cta {
+background: var(--accent);
+color: var(--accent-contrast);
+font-weight: 600;
 }
-.hero h1 { font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 800; line-height: 1.05; margin: 16px 0 12px; letter-spacing: -0.03em; }
-.hero .lead { font-size: 1.35rem; color: var(--accent-text); margin: 0 0 16px; font-weight: 600; }
-.hero p { color: var(--text-muted); max-width: 620px; line-height: 1.7; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.caption { font-size: 0.8rem; color: var(--text-muted); margin-top: 10px; }
-
-.badge-open {
-  display: inline-flex; align-items: center; gap: 8px; font-size: 0.8rem; font-weight: 600;
-  padding: 6px 12px; border-radius: 999px; background: rgba(45,212,191,.12);
-  color: var(--accent-text); border: 1px solid rgba(45,212,191,.35);
+.site-nav a.nav-cta:hover {
+background: #90cdf4;
+color: var(--accent-contrast);
 }
-.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); animation: pulse 2s infinite; }
-@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .4; } }
-
-/* Cards */
-.card-tile {
-  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-  padding: 24px; transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
-  height: 100%;
+:focus-visible {
+outline: 2px solid var(--accent);
+outline-offset: 3px;
 }
-.card-tile:hover { transform: translateY(-4px); border-color: rgba(45,212,191,.45); box-shadow: 0 16px 36px rgba(0,0,0,.35); }
-.card-tile h3 { margin: 0 0 4px; font-size: 1.15rem; }
-.card-tile .sub { color: var(--accent-text); font-size: 0.85rem; font-weight: 600; margin: 0 0 12px; }
-.card-tile p { color: var(--text-muted); line-height: 1.6; margin: 0 0 16px; font-size: 0.95rem; }
-.tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.page {
+max-width: 980px;
+margin: 0 auto;
+padding: 40px 20px 24px;
+}
+.card {
+background: var(--card-bg);
+border: 1px solid var(--card-border);
+border-radius: 16px;
+padding: 28px;
+margin-bottom: 22px;
+box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+.eyebrow-pill {
+display: inline-block;
+font-size: 0.78rem;
+font-weight: 600;
+letter-spacing: 0.04em;
+padding: 5px 12px;
+border-radius: 999px;
+background: rgba(159, 122, 234, 0.18);
+color: #d6c6ff;
+border: 1px solid rgba(159, 122, 234, 0.4);
+}
+.hero h1 {
+font-size: clamp(2rem, 5vw, 3rem);
+line-height: 1.15;
+margin: 14px 0 8px;
+color: #fff;
+}
+.hero .subtitle {
+font-size: clamp(1.05rem, 2.4vw, 1.3rem);
+color: var(--accent-text);
+font-weight: 500;
+margin: 0 0 14px;
+}
+.location {
+color: #b7c6da;
+font-size: 0.95rem;
+margin: 0 0 22px;
+}
+.btn-row {
+display: flex;
+flex-wrap: wrap;
+gap: 10px;
+margin-bottom: 18px;
+}
+.contact-line {
+color: #b7c6da;
+font-size: 0.92rem;
+display: flex;
+flex-wrap: wrap;
+gap: 8px;
+align-items: center;
+}
+.contact-line a {
+color: var(--accent-text);
+text-decoration: none;
+}
+.contact-line a:hover { text-decoration: underline; }
+.dot-sep { color: #5f7290; }
+section h2 {
+font-size: 1.45rem;
+color: #fff;
+margin: 0 0 4px;
+}
+.section-sub {
+color: #9fb2cc;
+font-size: 0.93rem;
+margin: 0 0 18px;
+}
+h3.sub {
+font-size: 1.05rem;
+color: #d6e4f5;
+margin: 22px 0 8px;
+}
+p { line-height: 1.7; color: #d2dcea; margin: 0 0 12px; }
+ul.plain { padding-left: 20px; margin: 0; }
+ul.plain li { margin-bottom: 8px; line-height: 1.6; color: #d2dcea; }
+ul.plain li strong { color: #f1f5fb; }
+.interest-list { display: grid; gap: 12px; }
+.interest-item {
+background: rgba(99, 179, 237, 0.06);
+border: 1px solid rgba(99, 179, 237, 0.18);
+border-radius: 12px;
+padding: 14px 16px;
+}
+.interest-item strong { color: #f1f5fb; display: block; margin-bottom: 4px; }
+.institution-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
 .tag {
-  font-size: 0.75rem; padding: 4px 10px; border-radius: 6px;
-  background: rgba(255,255,255,.04); border: 1px solid var(--border); color: var(--text-muted);
+font-size: 0.82rem;
+padding: 5px 11px;
+border-radius: 999px;
+background: rgba(159, 122, 234, 0.14);
+border: 1px solid rgba(159, 122, 234, 0.35);
+color: #e2d6ff;
 }
-.grid-2 { display: grid; grid-template-columns: 1fr; gap: 20px; }
-.grid-4 { display: grid; grid-template-columns: 1fr; gap: 20px; }
-@media (min-width: 700px) { .grid-2 { grid-template-columns: 1fr 1fr; } .grid-4 { grid-template-columns: 1fr 1fr; } }
-@media (min-width: 1000px) { .grid-4 { grid-template-columns: repeat(4, 1fr); } }
-
-/* About */
-.about-text p { color: var(--text-muted); line-height: 1.75; margin: 0 0 16px; }
-.role-chips { display: flex; flex-wrap: wrap; gap: 10px; }
-.role-chip {
-  padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(45,212,191,.35);
-  background: rgba(45,212,191,.08); color: var(--accent-text); font-size: 0.875rem; font-weight: 600;
+.timeline-item {
+border-left: 2px solid rgba(99, 179, 237, 0.5);
+padding: 0 0 18px 18px;
+position: relative;
 }
-
-/* Timeline */
-.timeline { position: relative; padding-left: 28px; border-left: 2px solid var(--border); max-width: 820px; }
-.tl-item { position: relative; padding-bottom: 36px; }
-.tl-item::before {
-  content: ""; position: absolute; left: -36px; top: 6px; width: 14px; height: 14px; border-radius: 50%;
-  background: var(--accent); box-shadow: 0 0 0 4px var(--bg);
+.timeline-item::before {
+content: "";
+position: absolute;
+left: -7px;
+top: 4px;
+width: 12px;
+height: 12px;
+border-radius: 50%;
+background: var(--accent);
+box-shadow: 0 0 0 4px rgba(99, 179, 237, 0.2);
 }
-.tl-item h3 { margin: 0; font-size: 1.1rem; }
-.tl-meta { font-size: 0.875rem; color: var(--accent-text); margin: 4px 0 8px; font-weight: 600; }
-.tl-item p { color: var(--text-muted); margin: 0; line-height: 1.6; }
-
-/* Skills */
-.skill-group h3 { font-size: 1rem; margin: 0 0 12px; color: var(--accent-text); }
-.skill-group ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
-.skill-group li { color: var(--text-muted); padding-left: 16px; position: relative; font-size: 0.95rem; }
-.skill-group li::before { content: ""; position: absolute; left: 0; top: 9px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
-
-/* Footer */
-.footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
-.footer-links a { color: var(--text-muted); text-decoration: none; transition: color .2s; }
-.footer-links a:hover { color: var(--accent-text); }
-
-/* Entry animation */
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
-.reveal.in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
-
-@media print {
-  .site-header, .hero-actions, .menu-toggle, .mobile-menu { display: none !important; }
-  body { background: #fff; color: #000; }
+.timeline-item:last-child { padding-bottom: 0; }
+.timeline-period {
+font-size: 0.82rem;
+color: var(--accent-text);
+font-weight: 600;
+letter-spacing: 0.03em;
+}
+.timeline-title { color: #fff; font-weight: 600; margin: 4px 0; font-size: 1.02rem; }
+.timeline-org { color: #aebfd6; font-size: 0.92rem; margin: 0 0 6px; }
+.grid-2 {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 14px;
+}
+.skill-card {
+background: rgba(255, 255, 255, 0.03);
+border: 1px solid var(--card-border);
+border-radius: 12px;
+padding: 16px;
+}
+.skill-card h4 { margin: 0 0 6px; color: #fff; font-size: 1rem; }
+.skill-card p { font-size: 0.9rem; margin: 0; }
+.lang-table {
+width: 100%;
+border-collapse: collapse;
+font-size: 0.94rem;
+}
+.lang-table th, .lang-table td {
+text-align: left;
+padding: 10px 8px;
+border-bottom: 1px solid var(--card-border);
+color: #d2dcea;
+}
+.lang-table th { color: #9fb2cc; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.scholar-list li { margin-bottom: 10px; }
+.site-footer {
+max-width: 980px;
+margin: 0 auto;
+padding: 24px 20px 40px;
+text-align: center;
+color: #9fb2cc;
+font-size: 0.9rem;
+}
+.a-link { color: var(--accent-text); text-decoration: none; }
+.a-link:hover { text-decoration: underline; }
+@media (max-width: 720px) {
+.grid-2 { grid-template-columns: 1fr; }
+.card { padding: 22px; }
+.site-nav { gap: 2px; }
+.site-nav a { padding: 6px 7px; font-size: 0.82rem; }
 }
 </style>
 </head>
 <body>
 
-<!-- =====================================================
-     TEXTOS EDITÁVEIS — altere aqui e o site se atualiza
-     ===================================================== -->
-<script>
-const SITE_CONTENT = {
-  initials: "PS",
-  badge: "Open to opportunities",
-  links: {
-    resume: "resume.pdf",
-    github: "https://github.com/paulopesilva",
-    orcid: "https://orcid.org/0009-0001-0954-7518",
-    site: "https://paulopesilva.github.io/startupnutshell",
-    email: "paul_opes_ilva@icloud.com",
-    phone: "+55 21 986289067",
-    location: "Rio de Janeiro, RJ, Brazil"
-  },
-  hero: {
-    eyebrow: "Physics Expert",
-    title: "Hi, I'm Paulo Lopes da Silva.",
-    subtitle: "Physics Expert | LLM Modeling & AI-Assisted Education",
-    paragraph: "Physicist with a solid technical-scientific background across secondary, technical and university education, and hands-on experimental research in particle physics (FERMILAB & CERN). Currently applying mathematical and physical modeling with Large Language Models (LLMs) and prompt engineering to AI-assisted teaching and research."
-  },
-  about: {
-    title: "About",
-    eyebrow: "Who I am",
-    whoTitle: "Who I Am",
-    whoParagraphs: [
-      "Extensive experience managing and developing E-learning (EAD) platforms, and coordinating disciplines, laboratories and academic production for pre-university courses, undergraduate programs, technical courses and engineering curricula.",
-      "Educational consulting and academic advising for engineering students."
-    ],
-    lookingTitle: "What I'm Looking For",
-    lookingRoles: [
-      "Physics Expert",
-      "LLM Modeling",
-      "Prompt Engineering",
-      "AI-Assisted Education",
-      "Scientific Research",
-      "E-Learning"
-    ]
-  },
-  projects: {
-    title: "Projects",
-    eyebrow: "Research & work",
-    subtitle: "Selected research and professional projects.",
-    items: [
-      {
-        title: "Particle Physics Research (CERN, NA48)",
-        sub: "Ph.D. candidate research",
-        desc: "Ph.D. candidate research on Dalitz decays of Kaon mesons with the NA48 Experiment Detector at CERN.",
-        tags: ["Particle Physics", "Data Analysis", "Monte Carlo Simulation"]
-      },
-      {
-        title: "AI-Assisted Physics Modeling",
-        sub: "LLMs & prompt engineering",
-        desc: "Applying mathematical and physical modeling with LLMs and prompt engineering to teaching and research.",
-        tags: ["LLMs", "Prompt Engineering", "Modeling"]
-      },
-      {
-        title: "E-Learning Platform Management",
-        sub: "UNINTA, YDUQS",
-        desc: "Administration and development of EAD platforms, pole coordination, tutoring and academic advising.",
-        tags: ["E-Learning", "Curriculum Design", "Academic Advising"]
-      }
-    ]
-  },
-  experience: {
-    title: "Experience",
-    eyebrow: "Career",
-    subtitle: "Professional and academic timeline.",
-    items: [
-      {
-        role: "Physics Education (Licenciatura) Student",
-        company: "UNIASSELVI Group – FAMESUL, Rio do Sul, Brazil",
-        period: "2024 — present",
-        desc: "Undergraduate studies in Physics Education."
-      },
-      {
-        role: "Distance Education (EAD) Pole Coordination, Tutoring & Academic Advising",
-        company: "UNINTA; also at YDUQS",
-        period: "2024 — 2025",
-        desc: "Coordinated distance education poles, provided tutoring and academic advising."
-      },
-      {
-        role: "Coordinator of the Electronics Area",
-        company: "Escola Cidadã Integral Técnica (ECIT)",
-        period: "2020 — 2022",
-        desc: "Led the Industrial Control and Processes axis, teaching theoretical and practical electronics."
-      },
-      {
-        role: "Physics & Electronics Laboratory Courses",
-        company: "Instituto Federal da Paraíba (IFPB)",
-        period: "2017 — 2018",
-        desc: "Taught physics and electronics laboratory courses."
-      },
-      {
-        role: "Core & Professional Cycle Disciplines Teacher",
-        company: "UNINOVE, UNIT, UNIPÊ and YDUQS",
-        period: "2005 — 2024",
-        desc: "Taught physics, calculus, probability and statistics, and mathematics for engineering curricula and technical courses."
-      },
-      {
-        role: "Physics Courses with Laboratory Sessions",
-        company: "Universidade Federal de Campina Grande (UFCG)",
-        period: "2003 — 2004",
-        desc: "Taught physics courses with laboratory sessions."
-      },
-      {
-        role: "Research – CERN, NA48 Collaboration",
-        company: "CERN",
-        period: "2002 — 2004",
-        desc: "Particle physics research within the NA48 Collaboration."
-      }
-    ]
-  },
-  education: [
-    { degree: "Licenciatura em Física (Physics Education)", school: "UNIASSELVI Group – FAMESUL", period: "2024 — present", note: "" },
-    { degree: "Ph.D. Candidate in Physics (not completed)", school: "Johannes Gutenberg University Mainz, Germany", period: "1999 — 2002", note: "Thesis: \"Study of Dalitz Decays of Kaon Mesons with the NA48 Experiment Detector (CERN)\"" },
-    { degree: "M.Sc. in Physics", school: "University of São Paulo (USP)", period: "1996 — 1998", note: "Thesis: \"Possibilities of Detection of Gamma-Ray Bursts with the Pierre Auger Observatory\"" },
-    { degree: "B.Sc. in Physics", school: "University of São Paulo (USP)", period: "1992 — 1996", note: "Dissertation: \"Construction and testing of a drift chamber for the KTeV Experiment – Fermilab\"" }
-  ],
-  awards: [
-    "CERN Visiting Fellowship (2004)",
-    "DAAD Ph.D. Scholarship (1999 — 2002)",
-    "CNPq B.Sc. and M.Sc. Scholarships (1992 — 1998)"
-  ],
-  skills: {
-    title: "Skills",
-    eyebrow: "Tools & domains",
-    subtitle: "Research, AI, education and technical expertise.",
-    groups: [
-      { name: "Physics & Research", items: ["Experimental particle physics", "Data analysis", "Monte Carlo simulation", "Scientific writing", "Mathematical and physical modeling with LLMs"] },
-      { name: "AI & Prompt Engineering", items: ["Large Language Models (LLMs)", "Prompt engineering", "AI-assisted teaching and research"] },
-      { name: "Education & E-Learning", items: ["EAD platform administration and development", "Curriculum design", "Laboratory coordination", "Academic advising and tutoring"] },
-      { name: "Technical", items: ["Python", "C++", "Linux / Windows", "Data analysis", "Cloud computing"] }
-    ],
-    soft: "Soft Skills: communication and presentation, leadership and project management, adaptability."
-  },
-  languages: [
-    { name: "Portuguese", level: "Native" },
-    { name: "German", level: "Full professional proficiency" },
-    { name: "English", level: "Full professional proficiency" },
-    { name: "French", level: "Basic" },
-    { name: "Spanish", level: "Intermediate" },
-    { name: "Russian", level: "Basic" }
-  ],
-  footer: {
-    line: "Physics Expert | LLM Modeling & AI-Assisted Education",
-    copyright: "© 2026 Paulo Lopes da Silva. All rights reserved."
-  }
-};
-</script>
-
-<!-- HEADER -->
-<header class="site-header" id="top">
-  <div class="shell-container nav-inner">
-    <a href="#top" class="row items-center gap-2" style="text-decoration:none;color:inherit;">
-      <div class="logo" id="logo"></div>
-    </a>
-    <nav class="nav-links" aria-label="Navegação principal">
-      <a href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#experience">Experience</a>
-      <a href="#skills">Skills</a>
-    </nav>
-    <div class="row items-center gap-2">
-      <span class="badge-open" id="badgeOpen" style="display:none;"><span class="dot"></span><span id="badgeText"></span></span>
-      <a class="btn" data-size="sm" id="navResume" href="resume.pdf" download>Download Resume</a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-      </button>
-    </div>
-  </div>
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="#about">About</a>
-    <a href="#projects">Projects</a>
-    <a href="#experience">Experience</a>
-    <a href="#skills">Skills</a>
-  </div>
+<header class="site-header">
+<div class="header-inner">
+<a href="#top" class="brand">Paulo Lopes da Silva</a>
+<nav class="site-nav" aria-label="Main navigation">
+<a href="#about">About</a>
+<a href="#experience">Experience</a>
+<a href="#education">Education</a>
+<a href="#skills">Skills</a>
+<a href="cv_english_Paulo_Lopes_da_Silva.pdf" download class="nav-cta">Download Resume</a>
+</nav>
+</div>
 </header>
 
-<main>
-  <!-- HERO -->
-  <section class="hero" style="padding-top:140px;">
-    <div class="shell-container">
-      <span class="badge-open reveal" id="heroEyebrow"></span>
-      <h1 class="reveal" id="heroTitle"></h1>
-      <p class="lead reveal" id="heroSubtitle"></p>
-      <p class="reveal" id="heroParagraph"></p>
-      <div class="hero-actions reveal">
-        <a class="btn" href="resume.pdf" download>Download Resume</a>
-        <a class="btn" data-variant="outline" id="heroGithub" href="https://github.com/paulopesilva" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" data-variant="outline" id="heroOrcid" href="https://orcid.org/0009-0001-0954-7518" target="_blank" rel="noopener">ORCID</a>
-      </div>
-    </div>
-  </section>
+<main class="page" id="top">
 
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="shell-container">
-      <span class="section-eyebrow" id="aboutEyebrow"></span>
-      <h2 class="section-title" id="aboutTitle"></h2>
-      <p class="section-sub">Background, focus areas and what I am looking for.</p>
-      <div class="grid-2">
-        <div class="card-tile reveal">
-          <h3 id="whoTitle"></h3>
-          <p class="sub">Background and approach</p>
-          <div class="about-text" id="whoParagraphs"></div>
-          <h4 class="section-eyebrow" style="margin-top:20px;">Education</h4>
-          <div id="educationList" class="about-text"></div>
-          <h4 class="section-eyebrow" style="margin-top:20px;">Scholarships & Awards</h4>
-          <ul class="about-text" id="awardsList" style="padding-left:18px;"></ul>
-          <h4 class="section-eyebrow" style="margin-top:20px;">Languages</h4>
-          <ul class="about-text" id="languagesList" style="padding-left:18px;"></ul>
-        </div>
-        <div class="card-tile reveal">
-          <h3 id="lookingTitle"></h3>
-          <p class="sub">Papéis que estou buscando</p>
-          <div class="role-chips" id="lookingRoles"></div>
-          <p class="caption" style="margin-top:20px;">Click a role to copy it.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="card hero" aria-labelledby="hero-title">
+<span class="eyebrow-pill">Physics Expert | LLM Modeling &amp; AI-Assisted Education</span>
+<h1 id="hero-title">Paulo Lopes da Silva</h1>
+<p class="subtitle">Physics Expert | LLM Modeling &amp; AI-Assisted Education</p>
+<p class="location">Barra da Tijuca – Rio de Janeiro, RJ – 22641-004 – Brazil</p>
+<div class="btn-row">
+<a href="cv_english_Paulo_Lopes_da_Silva.pdf" download class="btn">Download Resume</a>
+<a href="https://github.com/paulopesilva" class="btn" data-variant="outline" target="_blank" rel="noopener">GitHub</a>
+<a href="https://orcid.org/0009-0001-0954-7518" class="btn" data-variant="outline" target="_blank" rel="noopener">ORCID</a>
+</div>
+<div class="contact-line">
+<span>+55 21 986289067</span>
+<span class="dot-sep">•</span>
+<a href="mailto:paul_opes_ilva@icloud.com">paul_opes_ilva@icloud.com</a>
+<span class="dot-sep">•</span>
+<a href="https://paulopesilva.github.io/startupnutshell/" target="_blank" rel="noopener">paulopesilva.github.io/startupnutshell</a>
+</div>
+</section>
 
-  <!-- PROJECTS -->
-  <section id="projects">
-    <div class="shell-container">
-      <span class="section-eyebrow" id="projectsEyebrow"></span>
-      <h2 class="section-title" id="projectsTitle"></h2>
-      <p class="section-sub" id="projectsSub"></p>
-      <div class="grid-4" id="projectsGrid"></div>
-    </div>
-  </section>
+<section class="card" id="about" aria-labelledby="about-title">
+<h2 id="about-title">About</h2>
+<p>Physicist with a solid technical-scientific background across secondary, technical and university education, and hands-on experimental research in particle physics (FERMILAB &amp; CERN). Extensive experience in managing and developing E-learning (EAD) platforms, and in coordinating disciplines, laboratories and academic production for pre-university courses, undergraduate programs, technical courses and engineering curricula. Educational consulting and academic advising for engineering students. Currently applying mathematical and physical modeling with Large Language Models (LLMs) combined with prompt engineering to AI-assisted teaching and research.</p>
+<h3 class="sub">Research Interests</h3>
+<div class="interest-list">
+<div class="interest-item">
+<strong>Applied modeling</strong>
+<p>Mathematical and physical modeling with Large Language Models (LLMs) and prompt engineering.</p>
+</div>
+<div class="interest-item">
+<strong>AI-assisted education</strong>
+<p>Applying AI tools to teaching, academic production and engineering curricula.</p>
+</div>
+</div>
+</section>
 
-  <!-- EXPERIENCE -->
-  <section id="experience">
-    <div class="shell-container">
-      <span class="section-eyebrow" id="expEyebrow"></span>
-      <h2 class="section-title" id="expTitle"></h2>
-      <p class="section-sub" id="expSub"></p>
-      <div class="timeline" id="timeline"></div>
-    </div>
-  </section>
+<section class="card" id="experience" aria-labelledby="experience-title">
+<h2 id="experience-title">Experience</h2>
+<p class="section-sub">Professional Experience</p>
+<div class="institution-tags" aria-label="Institutions">
+<span class="tag">ECIT</span>
+<span class="tag">IFPB</span>
+<span class="tag">UFCG</span>
+<span class="tag">YDUQS (SEPA)</span>
+<span class="tag">UNINTA</span>
+<span class="tag">UNIPÊ</span>
+<span class="tag">UNIT</span>
+<span class="tag">UNINOVE</span>
+<span class="tag">CERN</span>
+</div>
+<p>Public institutions: Escola Cidadã Integral Técnica (ECIT), Instituto Federal da Paraíba (IFPB) and Universidade Federal de Campina Grande (UFCG). Private institutions: YDUQS Educacional (SEPA), Centro Universitário UNINTA, Centro Universitário de João Pessoa (UNIPÊ), Universidade Tiradentes (UNIT) and Universidade Nove de Julho (UNINOVE). Research: CERN, NA48 Collaboration.</p>
 
-  <!-- SKILLS -->
-  <section id="skills">
-    <div class="shell-container">
-      <span class="section-eyebrow" id="skillsEyebrow"></span>
-      <h2 class="section-title" id="skillsTitle"></h2>
-      <p class="section-sub" id="skillsSub"></p>
-      <div class="grid-4" id="skillsGrid"></div>
-    </div>
-  </section>
+<h3 class="sub">Public Institutions</h3>
+<ul class="plain">
+<li><strong>Coordination:</strong> Coordinator of the Electronics Area at ECIT (2020–2022), leading the Industrial Control and Processes axis and teaching theoretical and practical electronics.</li>
+<li><strong>Teaching:</strong> Physics and electronics laboratory courses at IFPB (2017–2018) and physics courses with laboratory sessions at UFCG (2003–2004).</li>
+</ul>
+
+<h3 class="sub">Private Institutions</h3>
+<ul class="plain">
+<li><strong>Teaching:</strong> Core and professional cycle disciplines (physics, calculus, probability and statistics, and mathematics) for engineering curricula and technical courses at UNINOVE, UNIT, UNIPÊ and YDUQS (2005–2024).</li>
+<li><strong>Theory and laboratory:</strong> Theory combined with experimental sessions in mechanics and electricity/electronics, including assembly and maintenance of physics laboratories and installation of laboratory equipment.</li>
+<li><strong>Distance education (EAD):</strong> Pole coordination, tutoring and academic advising at UNINTA (2024–2025) and YDUQS.</li>
+</ul>
+</section>
+
+<section class="card" id="education" aria-labelledby="education-title">
+<h2 id="education-title">Education</h2>
+<p class="section-sub">Degrees, doctoral studies and academic milestones</p>
+<div class="timeline-item">
+<div class="timeline-period">2024–present</div>
+<div class="timeline-title">Degree in Physics Education (Licenciatura em Física)</div>
+<div class="timeline-org">UNIASSELVI Group – FAMESUL, Rio do Sul, Brazil</div>
+<p>Licentiate degree for physics teaching at basic education level.</p>
+</div>
+<div class="timeline-item">
+<div class="timeline-period">1999–2002</div>
+<div class="timeline-title">Doctoral Studies (Ph.D. Candidate, not completed)</div>
+<div class="timeline-org">Johannes Gutenberg University Mainz, Mainz, Germany</div>
+<p>Thesis topic: "Study of Dalitz Decays of Kaon Mesons with the NA48 Experiment Detector (CERN)".</p>
+</div>
+<div class="timeline-item">
+<div class="timeline-period">1996–1998</div>
+<div class="timeline-title">Master of Science (M.Sc.) in Physics</div>
+<div class="timeline-org">University of São Paulo (USP), São Paulo, Brazil</div>
+<p>Thesis: "Possibilities of Detection of Gamma-Ray Bursts with the Pierre Auger Observatory".</p>
+</div>
+<div class="timeline-item">
+<div class="timeline-period">1992–1996</div>
+<div class="timeline-title">Bachelor of Science (B.Sc.) in Physics</div>
+<div class="timeline-org">University of São Paulo (USP), São Paulo, Brazil</div>
+<p>Undergraduate dissertation: "Construction and testing of a drift chamber for the KTeV Experiment - Fermilab".</p>
+</div>
+
+<h3 class="sub">Scholarships</h3>
+<ul class="plain scholar-list">
+<li><strong>CERN – European Organization for Nuclear Research, Geneva, Switzerland:</strong> Visiting Fellowship, 2004</li>
+<li><strong>DAAD – German Academic Exchange Service, Germany:</strong> Ph.D. Scholarship, 1999–2002</li>
+<li><strong>CNPq – Conselho Nacional de Desenvolvimento Científico e Tecnológico, Brazil:</strong> B.Sc. and M.Sc. Scholarships, 1992–1998</li>
+</ul>
+</section>
+
+<section class="card" id="skills" aria-labelledby="skills-title">
+<h2 id="skills-title">Skills</h2>
+<p class="section-sub">Core competencies across physics, education and technology</p>
+<div class="grid-2">
+<div class="skill-card">
+<h4>Physics &amp; Research</h4>
+<p>Experimental particle physics, data analysis, Monte Carlo simulation, scientific writing, mathematical and physical modeling with LLMs and prompt engineering</p>
+</div>
+<div class="skill-card">
+<h4>Education &amp; E-Learning</h4>
+<p>Administration and development of EAD platforms, coordination of disciplines and laboratories, curriculum design, academic advising and tutoring</p>
+</div>
+<div class="skill-card">
+<h4>Technical</h4>
+<p>Programming (Python, C++), Linux/Windows, data analysis, cloud computing</p>
+</div>
+<div class="skill-card">
+<h4>Soft Skills</h4>
+<p>Strong communication and presentation skills, leadership and project management abilities, adaptability and resilience in dynamic environments</p>
+</div>
+</div>
+
+<h3 class="sub">Languages</h3>
+<table class="lang-table">
+<thead>
+<tr><th scope="col">Language</th><th scope="col">Level</th></tr>
+</thead>
+<tbody>
+<tr><td>Portuguese</td><td>Native</td></tr>
+<tr><td>German</td><td>Full professional proficiency (understands, speaks, writes and reads well)</td></tr>
+<tr><td>English</td><td>Full professional proficiency (understands, speaks, writes and reads well)</td></tr>
+<tr><td>French</td><td>Basic (limited command)</td></tr>
+<tr><td>Spanish</td><td>Intermediate (limited command)</td></tr>
+<tr><td>Russian</td><td>Basic (limited command)</td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="card" id="publications" aria-labelledby="publications-title">
+<h2 id="publications-title">Publications</h2>
+<p class="section-sub">Research profile and publication record</p>
+<ul class="plain">
+<li>ORCID: <a class="a-link" href="https://orcid.org/0009-0001-0954-7518" target="_blank" rel="noopener">orcid.org/0009-0001-0954-7518</a></li>
+</ul>
+</section>
+
+<section class="card" id="contact" aria-labelledby="contact-title">
+<h2 id="contact-title">Contact</h2>
+<p class="section-sub">Get in touch</p>
+<ul class="plain">
+<li>E-mail: <a class="a-link" href="mailto:paul_opes_ilva@icloud.com">paul_opes_ilva@icloud.com</a></li>
+<li>Phone: +55 21 986289067</li>
+<li>GitHub: <a class="a-link" href="https://github.com/paulopesilva" target="_blank" rel="noopener">github.com/paulopesilva</a></li>
+<li>ORCID: <a class="a-link" href="https://orcid.org/0009-0001-0954-7518" target="_blank" rel="noopener">orcid.org/0009-0001-0954-7518</a></li>
+<li>Site: <a class="a-link" href="https://paulopesilva.github.io/startupnutshell/" target="_blank" rel="noopener">paulopesilva.github.io/startupnutshell</a></li>
+</ul>
+</section>
+
 </main>
 
-<!-- FOOTER -->
-<footer class="shell-footer" style="margin-top:96px;border-top:1px solid var(--border);padding:48px 0;">
-  <div class="shell-container">
-    <div class="footer-links" style="margin-bottom:20px;">
-      <a href="mailto:paul_opes_ilva@icloud.com" id="footerEmail">paul_opes_ilva@icloud.com</a>
-      <a href="tel:+5521986289067">+55 21 986289067</a>
-      <span>Rio de Janeiro, RJ, Brazil</span>
-      <a href="https://github.com/paulopesilva" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://orcid.org/0009-0001-0954-7518" target="_blank" rel="noopener">ORCID</a>
-      <a href="https://paulopesilva.github.io/startupnutshell" target="_blank" rel="noopener">Site</a>
-      <a href="resume.pdf" download>Resume</a>
-      <button type="button" class="btn" data-variant="ghost" data-size="sm" id="btnCopyEmail">Copy e-mail</button>
-      <button type="button" class="btn" data-variant="ghost" data-size="sm" onclick="window.print()">Print / PDF</button>
-    </div>
-    <p class="muted text-sm" id="footerLine" style="margin:0 0 6px;"></p>
-    <p class="muted text-xs" id="footerCopy" style="margin:0;"></p>
-  </div>
+<footer class="site-footer shell-footer">
+<p>© Paulo Lopes da Silva</p>
 </footer>
 
 <script>
-document.addEventListener('DOMContentLoaded', () => {
-  const C = SITE_CONTENT;
-  const $ = id => document.getElementById(id);
-  const el = (tag, cls, text) => {
-    const n = document.createElement(tag);
-    if (cls) n.className = cls;
-    if (text !== undefined) n.textContent = text;
-    return n;
-  };
+(function () {
+var canvas = document.createElement('canvas');
+canvas.id = 'bg-canvas';
+canvas.setAttribute('aria-hidden', 'true');
+document.body.prepend(canvas);
+var ctx = canvas.getContext('2d');
+var W = 0, H = 0, dpr = 1, t = 0, last = 0;
+var BLUE = '#63b3ed', ORANGE = '#f6ad55', GOLD = '245, 230, 176';
+var CYCLE = 14;
+var DOT_COUNT = 70, LINK_DIST = 150;
+var dots = [], mouse = { x: -9999, y: -9999 };
+var pairs = [], photons = [], flashes = [];
+var OFFSETS = [0, 4.6, 9.2];
 
-  // Header and hero
-  $('logo').textContent = C.initials;
-  $('badgeText').textContent = C.badge;
-  $('badgeOpen').style.display = 'inline-flex';
-  $('heroEyebrow').textContent = C.hero.eyebrow;
-  $('heroTitle').textContent = C.hero.title;
-  $('heroSubtitle').textContent = C.hero.subtitle;
-  $('heroParagraph').textContent = C.hero.paragraph;
-  $('heroGithub').href = C.links.github;
-  $('heroOrcid').href = C.links.orcid;
-  $('navResume').href = C.links.resume;
+window.addEventListener('mousemove', function (e) { mouse.x = e.clientX; mouse.y = e.clientY; });
+window.addEventListener('mouseout', function () { mouse.x = -9999; mouse.y = -9999; });
 
-  // About
-  $('aboutEyebrow').textContent = C.about.eyebrow;
-  $('aboutTitle').textContent = C.about.title;
-  $('whoTitle').textContent = C.about.whoTitle;
-  $('lookingTitle').textContent = C.about.lookingTitle;
-  $('whoParagraphs').replaceChildren(...C.about.whoParagraphs.map(p => el('p', '', p)));
-  const roleChips = C.about.lookingRoles.map(role => {
-    const b = el('button', 'role-chip', role);
-    b.type = 'button';
-    b.style.cursor = 'pointer';
-    b.addEventListener('click', () => {
-      navigator.clipboard.writeText(role).then(
-        () => skipUI.toast(`Papel copiado: ${role}`, { type: 'success' }),
-        () => skipUI.toast(`Papel: ${role}`)
-      );
-    });
-    return b;
-  });
-  $('lookingRoles').replaceChildren(...roleChips);
+function resize() {
+dpr = window.devicePixelRatio || 1;
+W = window.innerWidth;
+H = window.innerHeight;
+canvas.width = Math.floor(W * dpr);
+canvas.height = Math.floor(H * dpr);
+ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
 
-  // Projects
-  $('projectsEyebrow').textContent = C.projects.eyebrow;
-  $('projectsTitle').textContent = C.projects.title;
-  $('projectsSub').textContent = C.projects.subtitle;
-  $('projectsGrid').replaceChildren(...C.projects.items.map(p => {
-    const card = el('article', 'card-tile reveal');
-    card.append(el('h3', '', p.title), el('p', 'sub', p.sub), el('p', '', p.desc));
-    const tags = el('div', 'tag-list');
-    tags.append(...p.tags.map(t => el('span', 'tag', t)));
-    card.append(tags);
-    return card;
-  }));
-
-  // Experience
-  $('expEyebrow').textContent = C.experience.eyebrow;
-  $('expTitle').textContent = C.experience.title;
-  $('expSub').textContent = C.experience.subtitle;
-  $('timeline').replaceChildren(...C.experience.items.map(item => {
-    const wrap = el('div', 'tl-item reveal');
-    wrap.append(
-      el('h3', '', item.role),
-      el('div', 'tl-meta', `${item.company} — ${item.period}`),
-      el('p', '', item.desc)
-    );
-    return wrap;
-  }));
-
-  // Education
-  $('educationList').replaceChildren(...C.education.map(ed => {
-    const wrap = el('div', 'tl-item');
-    wrap.style.paddingBottom = '16px';
-    wrap.append(el('h3', '', ed.degree), el('div', 'tl-meta', `${ed.school} — ${ed.period}`));
-    if (ed.note) wrap.append(el('p', '', ed.note));
-    return wrap;
-  }));
-  $('awardsList').replaceChildren(...C.awards.map(a => el('li', '', a)));
-  $('languagesList').replaceChildren(...C.languages.map(l => el('li', '', `${l.name} (${l.level})`)));
-
-  // Skills
-  $('skillsEyebrow').textContent = C.skills.eyebrow;
-  $('skillsTitle').textContent = C.skills.title;
-  $('skillsSub').textContent = C.skills.subtitle;
-  $('skillsGrid').replaceChildren(...C.skills.groups.map(g => {
-    const card = el('div', 'card-tile skill-group reveal');
-    card.append(el('h3', '', g.name));
-    const ul = el('ul');
-    ul.append(...g.items.map(i => el('li', '', i)));
-    card.append(ul);
-    return card;
-  }));
-  const soft = el('p', 'caption', C.skills.soft);
-  $('skillsGrid').after(soft);
-
-  // Footer
-  $('footerEmail').href = `mailto:${C.links.email}`;
-  $('footerEmail').textContent = C.links.email;
-  $('footerLine').textContent = C.footer.line;
-  $('footerCopy').textContent = C.footer.copyright;
-  $('btnCopyEmail').addEventListener('click', () => {
-    navigator.clipboard.writeText(C.links.email).then(
-      () => skipUI.toast('E-mail copied to clipboard', { type: 'success' }),
-      () => skipUI.toast('Could not copy the e-mail', { type: 'error' })
-    );
-  });
-
-  // Mobile menu
-  const toggle = $('menuToggle');
-  const menu = $('mobileMenu');
-  toggle.addEventListener('click', () => {
-    const open = menu.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', String(open));
-  });
-  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    menu.classList.remove('open');
-    toggle.setAttribute('aria-expanded', 'false');
-  }));
-
-  // Entry animation
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('in');
-        io.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach((node, i) => {
-    node.style.transitionDelay = `${Math.min(i % 4, 3) * 80}ms`;
-    io.observe(node);
-  });
+function initDots() {
+dots = [];
+for (var i = 0; i < DOT_COUNT; i++) {
+dots.push({
+x: Math.random() * W,
+y: Math.random() * H,
+vx: (Math.random() - 0.5) * 0.25,
+vy: (Math.random() - 0.5) * 0.25
 });
+}
+}
+
+function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+function ease(x) { x = clamp(x); return x * x * (3 - 2 * x); }
+
+function drawBackground(now) {
+var s = Math.sin(now / 9000) * 0.5 + 0.5;
+var g = ctx.createLinearGradient(0, 0, W, H);
+g.addColorStop(0, '#0b0f1a');
+g.addColorStop(0.5 + s * 0.1, '#141a38');
+g.addColorStop(1, '#1f1038');
+ctx.fillStyle = g;
+ctx.fillRect(0, 0, W, H);
+}
+
+function updateDots() {
+for (var i = 0; i < dots.length; i++) {
+var d = dots[i];
+d.x += d.vx;
+d.y += d.vy;
+if (d.x < 0) { d.x = 0; d.vx = -d.vx; }
+if (d.x > W) { d.x = W; d.vx = -d.vx; }
+if (d.y < 0) { d.y = 0; d.vy = -d.vy; }
+if (d.y > H) { d.y = H; d.vy = -d.vy; }
+}
+}
+
+function drawNetwork() {
+var i, j;
+for (i = 0; i < dots.length; i++) {
+for (j = i + 1; j < dots.length; j++) {
+var dx = dots[i].x - dots[j].x, dy = dots[i].y - dots[j].y;
+var dist = Math.sqrt(dx * dx + dy * dy);
+if (dist < LINK_DIST) {
+ctx.strokeStyle = 'rgba(99, 179, 237, ' + ((1 - dist / LINK_DIST) * 0.35) + ')';
+ctx.lineWidth = 0.8;
+ctx.beginPath();
+ctx.moveTo(dots[i].x, dots[i].y);
+ctx.lineTo(dots[j].x, dots[j].y);
+ctx.stroke();
+}
+}
+}
+for (i = 0; i < dots.length; i++) {
+var d = dots[i];
+var mx = d.x - mouse.x, my = d.y - mouse.y;
+var near = Math.sqrt(mx * mx + my * my) < 120;
+ctx.beginPath();
+if (near) {
+ctx.fillStyle = 'rgba(159, 122, 234, 0.9)';
+ctx.arc(d.x, d.y, 2.6, 0, Math.PI * 2);
+} else {
+ctx.fillStyle = 'rgba(226, 232, 240, 0.6)';
+ctx.arc(d.x, d.y, 1.5, 0, Math.PI * 2);
+}
+ctx.fill();
+}
+}
+
+function makePair(k) {
+var cx = W * (k === 0 ? 0.5 : k === 1 ? 0.25 : 0.78);
+var cy = H * (k === 0 ? 0.5 : k === 1 ? 0.74 : 0.22);
+pairs.push({ cx: cx, cy: cy, s: Math.min(W, H), dir: k % 2 ? 1 : -1, age: -OFFSETS[k], done: false, trailE: [], trailP: [] });
+}
+
+function pairPos(p, prog) {
+var sep = prog * p.s * 0.16;
+var curv = Math.sin(prog * Math.PI) * p.s * 0.03;
+return {
+ex: p.cx - sep, ey: p.cy + curv * p.dir,
+px: p.cx + sep, py: p.cy - curv * p.dir
+};
+}
+
+function drawWavyPhoton(x0, y0, x1, y1, amp, phase, alpha) {
+var segs = 60;
+var dx = x1 - x0, dy = y1 - y0;
+var len = Math.sqrt(dx * dx + dy * dy) || 1;
+var nx = -dy / len, ny = dx / len;
+ctx.beginPath();
+for (var i = 0; i <= segs; i++) {
+var f = i / segs;
+var s = Math.sin(f * Math.PI * 8 + phase + t * 0.8) * amp * Math.sin(f * Math.PI);
+var x = x0 + dx * f + nx * s;
+var y = y0 + dy * f + ny * s;
+if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+}
+ctx.strokeStyle = 'rgba(' + GOLD + ', ' + (0.3 * alpha) + ')';
+ctx.lineWidth = 1.2;
+ctx.stroke();
+}
+
+function drawFlash(x, y, r, a) {
+if (a <= 0) return;
+var g = ctx.createRadialGradient(x, y, 0, x, y, r);
+g.addColorStop(0, 'rgba(255, 255, 255, ' + (0.3 * a) + ')');
+g.addColorStop(0.4, 'rgba(' + GOLD + ', ' + (0.12 * a) + ')');
+g.addColorStop(1, 'rgba(' + GOLD + ', 0)');
+ctx.fillStyle = g;
+ctx.beginPath();
+ctx.arc(x, y, r, 0, Math.PI * 2);
+ctx.fill();
+}
+
+function pushTrail(arr, x, y, color) {
+arr.push({ x: x, y: y, color: color, life: 1 });
+if (arr.length > 30) arr.shift();
+}
+
+function drawTrail(arr) {
+for (var i = 0; i < arr.length; i++) {
+var tr = arr[i];
+tr.life -= 0.03;
+if (tr.life <= 0) continue;
+ctx.globalAlpha = tr.life * 0.35;
+ctx.fillStyle = tr.color;
+ctx.beginPath();
+ctx.arc(tr.x, tr.y, 1.2, 0, Math.PI * 2);
+ctx.fill();
+}
+ctx.globalAlpha = 1;
+for (var j = arr.length - 1; j >= 0; j--) if (arr[j].life <= 0) arr.splice(j, 1);
+}
+
+function drawParticle(x, y, color, label) {
+ctx.save();
+ctx.globalAlpha = 0.35;
+ctx.fillStyle = color;
+ctx.beginPath();
+ctx.arc(x, y, 2.5, 0, Math.PI * 2);
+ctx.fill();
+ctx.globalAlpha = 0.3;
+ctx.font = '11px Inter, system-ui, sans-serif';
+ctx.fillText(label, x + 6, y - 6);
+ctx.restore();
+}
+
+function updatePair(p, dt) {
+p.age += dt / CYCLE;
+var a = p.age;
+if (a < 0) return;
+var s = p.s;
+if (a < 3) {
+var k = a / 3;
+var len = W * 0.4 * ease(k);
+drawWavyPhoton(p.cx - W * 0.6, p.cy, p.cx - W * 0.6 + len, p.cy, s * 0.012, 0, 0.7);
+drawWavyPhoton(p.cx + W * 0.6, p.cy, p.cx + W * 0.6 - len, p.cy, s * 0.012, Math.PI, 0.7);
+return;
+}
+if (a < 4) {
+var fl = 1 - Math.abs((a - 3.2) / 0.4 - 0.5) * 2;
+flashes.push({ x: p.cx, y: p.cy, r: s * 0.12, a: clamp(fl) });
+if (a > 3.5) {
+var q = ease((a - 3.5) / 0.5);
+var pos = pairPos(p, q);
+p.ex = pos.ex; p.ey = pos.ey; p.px = pos.px; p.py = pos.py;
+pushTrail(p.trailE, p.ex, p.ey, BLUE);
+pushTrail(p.trailP, p.px, p.py, ORANGE);
+}
+return;
+}
+if (a < 9) {
+var q2 = clamp((a - 4) / 5);
+var pos2 = pairPos(p, 1 - 0.3 * Math.sin(q2 * Math.PI));
+var ang = q2 * Math.PI * 1.6;
+p.ex = pos2.ex + Math.cos(ang) * 3;
+p.ey = pos2.ey + Math.sin(ang) * 3;
+p.px = pos2.px - Math.cos(ang) * 3;
+p.py = pos2.py - Math.sin(ang) * 3;
+pushTrail(p.trailE, p.ex, p.ey, BLUE);
+pushTrail(p.trailP, p.px, p.py, ORANGE);
+return;
+}
+if (a < 10.5) {
+var q3 = clamp((a - 9) / 1.5);
+var pos3 = pairPos(p, 1 - ease(q3));
+p.ex = pos3.ex; p.ey = pos3.ey; p.px = pos3.px; p.py = pos3.py;
+pushTrail(p.trailE, p.ex, p.ey, BLUE);
+pushTrail(p.trailP, p.px, p.py, ORANGE);
+if (q3 > 0.9) {
+var fl2 = (q3 - 0.9) / 0.1;
+flashes.push({ x: p.cx, y: p.cy, r: s * 0.1, a: clamp(fl2) });
+}
+return;
+}
+if (a < 12.5) {
+var q4 = (a - 10.5) / 2;
+if (!p.done) {
+p.done = true;
+p.photonL = { x: p.cx, y: p.cy };
+}
+var rl = W * 0.6 * ease(q4);
+drawWavyPhoton(p.cx, p.cy, p.cx - rl, p.cy, s * 0.012, 0, 0.7 * (1 - q4 * 0.5));
+drawWavyPhoton(p.cx, p.cy, p.cx + rl, p.cy, s * 0.012, Math.PI, 0.7 * (1 - q4 * 0.5));
+flashes.push({ x: p.cx, y: p.cy, r: s * 0.08, a: 0.5 * (1 - q4) });
+return;
+}
+if (a >= CYCLE) {
+p.age = -(OFFSETS[p.idx] || 0);
+p.done = false;
+p.trailE = [];
+p.trailP = [];
+}
+}
+
+function ease2(x) { return ease(x); }
+
+function drawPairDecor(p) {
+var a = p.age;
+if (a < 0) return;
+if (a >= 3.5 && a < 9.6) {
+drawTrail(p.trailE);
+drawTrail(p.trailP);
+if (a < 9.4) {
+drawParticle(p.ex, p.ey, BLUE, 'e\u2212');
+drawParticle(p.px, p.py, ORANGE, 'e+');
+}
+}
+}
+
+function frame(now) {
+if (!last) last = now;
+var dt = Math.min(0.05, (now - last) / 1000);
+last = now;
+t += dt;
+
+drawBackground(now);
+updateDots();
+drawNetwork();
+
+flashes.length = 0;
+for (var i = 0; i < pairs.length; i++) {
+var p = pairs[i];
+updatePair(p, dt);
+drawPairDecor(p);
+}
+for (var f = 0; f < flashes.length; f++) {
+drawFlash(flashes[f].x, flashes[f].y, flashes[f].r, flashes[f].a);
+}
+requestAnimationFrame(frame);
+}
+
+function start() {
+resize();
+initDots();
+if (!pairs.length) for (var k = 0; k < OFFSETS.length; k++) { makePair(k); pairs[k].idx = k; }
+window.addEventListener('resize', function () { resize(); initDots(); });
+requestAnimationFrame(frame);
+}
+
+start();
+})();
 </script>
 </body>
 </html>
